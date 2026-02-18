@@ -1,0 +1,51 @@
+services:
+  # 1. PostgreSQL 데이터베이스 서비스
+  db:
+    image: postgres:15-alpine
+    container_name: db
+    restart: always
+    env_file:
+      - ./.env # ❗ .env 파일에서 환경 변수를 불러옵니다.
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. JPA (Spring Boot) 백엔드 서비스
+  backend:
+    build: ./backend
+    container_name: backend
+    restart: always
+    depends_on:
+      - db
+    env_file:
+      - ./.env  # ❗ .env 파일에서 환경 변수를 불러옵니다.
+    expose:
+      - "8080"
+
+  # 3. React 프론트엔드 서비스
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    restart: always
+    depends_on:
+      - backend
+    expose:
+      - "3000"
+
+  # 4️⃣ Nginx Reverse Proxy
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: nginx
+    restart: always
+    ports:
+      - "80:80"   # 🔥 外部开放80端口 <host_port>:<container_port>
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - frontend
+      - backend
+
+# 데이터베이스 데이터를 영속적으로 저장하기 위한 Docker 볼륨 정의
+volumes:
+  postgres_data:

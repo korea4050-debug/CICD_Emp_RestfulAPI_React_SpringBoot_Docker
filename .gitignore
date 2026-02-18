@@ -1,0 +1,93 @@
+# .gitignore for React and Java projects using WebStorm and IntelliJ IDEA
+
+# ---------------------
+# Node.js / React
+# ---------------------
+
+# Dependency directories
+node_modules/
+
+# Production build directory
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing
+coverage/
+*.lcov
+
+# Environment variables
+.env
+.env.*.local
+
+# Editor-specific files
+.vscode/
+.idea/
+*.iml
+
+# Temporary files
+.DS_Store
+*.swp
+*~
+
+# ---------------------
+# IntelliJ IDEA
+# ---------------------
+
+# User-specific files
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/httpRequests
+
+# Project-specific files
+.idea/libraries/
+.idea/modules.xml
+.idea/*.iml
+
+# Gradle-specific files (if using Gradle)
+.gradle/
+build/
+
+# Maven-specific files (if using Maven)
+target/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# ---------------------
+# Java
+# ---------------------
+
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# IDE-specific files
+*.iws
+*.ipr
+*.iml
+
+# Temporary files
+*.swp
+*~
+
+# Desktop-specific files
+Thumbs.db
+.DS_Store
