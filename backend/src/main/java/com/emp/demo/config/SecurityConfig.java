@@ -37,7 +37,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
 //        config.setAllowedOrigins(List.of("http://localhost:3000"));
-        config.addAllowedOriginPattern("*"); // 允许所有域名（仅在开发环境中使用）
+        config.addAllowedOriginPattern("*"); // 모든 도메인 허용 (개발 환경에서만 사용)
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

@@ -39,7 +39,7 @@ services:
     container_name: nginx
     restart: always
     ports:
-      - "80:80"   # 🔥 外部开放80端口 <host_port>:<container_port>
+      - "80:80"   # 호스트 80 포트 외부 개방 <host_port>:<container_port>
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
